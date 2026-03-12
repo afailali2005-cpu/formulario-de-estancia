@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Roma · Pizzeria & Brases</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --dark-bg: #1C1410;
+      --dark-card: #251C16;
+      --dark-input: #2E2218;
+      --red: #C0291B;
+      --red-light: #E03425;
+      --red-glow: rgba(192,41,27,0.15);
+      --white: #F5F0EA;
+      --white-dim: rgba(245,240,234,0.6);
+      --white-faint: rgba(245,240,234,0.15);
+      --border: rgba(245,240,234,0.12);
+    }
+    body {
+      background: var(--dark-bg);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(192,41,27,0.12) 0%, transparent 55%),
+                  radial-gradient(ellipse at 50% 100%, rgba(192,41,27,0.06) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .card {
+      background: var(--dark-card);
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 0 0 1px var(--border), 0 8px 60px rgba(0,0,0,0.6), 0 0 80px rgba(192,41,27,0.08);
+      overflow: hidden;
+      animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .header {
+      background: var(--dark-bg);
+      padding: 2rem 2.5rem 1.8rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 60px; height: 2px;
+      background: var(--red);
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1;
+      text-shadow: 0 0 40px rgba(255,255,255,0.15);
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--red);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+      font-weight: 500;
+    }
+
+    /* Language switcher */
+    .lang-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+    .lang-btn {
+      background: var(--white-faint);
+      border: 1px solid var(--border);
+      color: var(--white-dim);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover { background: var(--red-glow); border-color: var(--red); color: var(--white); }
+    .lang-btn.active { background: var(--red); border-color: var(--red); color: var(--white); }
+
+    .body { padding: 2.5rem; }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 0.4rem;
+      font-weight: 400;
+      font-style: italic;
+    }
+    .subtitle { text-align: center; color: var(--white-dim); font-size: 0.85rem; margin-bottom: 2rem; }
+    .stars-section { margin-bottom: 1.8rem; }
+    .stars-label { font-size: 0.72rem; color: var(--white-dim); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; display: block; }
+    .stars { display: flex; justify-content: center; gap: 0.4rem; }
+    .star { font-size: 2.6rem; cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease; filter: grayscale(1) brightness(0.4); user-select: none; line-height: 1; }
+    .star.active { filter: grayscale(0) brightness(1); transform: scale(1.12); }
+    .star:hover { transform: scale(1.2); }
+    .rating-text { text-align: center; font-size: 0.82rem; color: var(--red-light); min-height: 1.2rem; margin-top: 0.6rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+    .field { margin-bottom: 1.1rem; }
+    label { display: block; font-size: 0.72rem; color: var(--white-dim); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    input, textarea { width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--border); border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--white); background: var(--dark-input); transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
+    input::placeholder, textarea::placeholder { color: rgba(245,240,234,0.25); }
+    input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-glow); }
+    textarea { resize: none; height: 90px; }
+    .btn { width: 100%; padding: 1rem; background: var(--red); color: var(--white); border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; margin-top: 0.5rem; box-shadow: 0 4px 20px rgba(192,41,27,0.3); }
+    .btn:hover { background: var(--red-light); transform: translateY(-1px); box-shadow: 0 6px 28px rgba(192,41,27,0.45); }
+    .btn:disabled { background: var(--white-faint); color: var(--white-dim); cursor: not-allowed; transform: none; box-shadow: none; }
+    .success { display: none; text-align: center; padding: 2.5rem 1rem; animation: fadeUp 0.5s ease both; }
+    .success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .success h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--white); margin-bottom: 0.5rem; font-style: italic; }
+    .success p { color: var(--white-dim); font-size: 0.92rem; line-height: 1.7; }
+    .privacy { text-align: center; font-size: 0.72rem; color: rgba(245,240,234,0.3); margin-top: 1.2rem; }
+    .error-msg { color: var(--red-light); font-size: 0.78rem; margin-top: 0.3rem; display: none; }
+    .optional { opacity: 0.4; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="brand">La Roma</div>
+    <div class="brand-sub">Pizzeria & Brases · Platja d'Aro</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" onclick="setLang('ca')">CA</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    </div>
+  </div>
+  <div class="body">
+    <div id="form-section">
+      <h2 id="t-title">¿Cómo fue tu visita?</h2>
+      <p class="subtitle" id="t-subtitle">Tu opinión nos ayuda a mejorar cada día</p>
+      <div class="stars-section">
+        <span class="stars-label" id="t-stars-label">Tu valoración</span>
+        <div class="stars" id="stars">
+          <span class="star" data-value="1">⭐</span>
+          <span class="star" data-value="2">⭐</span>
+          <span class="star" data-value="3">⭐</span>
+          <span class="star" data-value="4">⭐</span>
+          <span class="star" data-value="5">⭐</span>
+        </div>
+        <div class="rating-text" id="rating-text"></div>
+        <div class="error-msg" id="stars-error">Selecciona una valoración</div>
+      </div>
+      <div class="field">
+        <label id="t-name-label">Tu nombre</label>
+        <input type="text" id="name" placeholder="Ej: María García" autocomplete="name">
+      </div>
+      <div class="field">
+        <label id="t-email-label">Tu email</label>
+        <input type="email" id="email" placeholder="hola@ejemplo.com" autocomplete="email">
+        <div class="error-msg" id="email-error">Introduce un email válido</div>
+      </div>
+      <div class="field">
+        <label id="t-comment-label">Comentario <span class="optional">(opcional)</span></label>
+        <textarea id="comment" placeholder="Cuéntanos tu experiencia..."></textarea>
+      </div>
+      <button class="btn" id="submit-btn" onclick="submitForm()">Enviar valoración →</button>
+      <p class="privacy" id="t-privacy">🔒 Tus datos son privados y no se comparten</p>
+    </div>
+    <div class="success" id="success-section">
+      <div class="success-icon" id="success-icon">🙏</div>
+      <h3 id="success-title">¡Gracias por tu visita!</h3>
+      <p id="success-msg">Hemos recibido tu valoración. Pronto recibirás un email nuestro.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  let selectedRating = 0;
+  let currentLang = 'es';
+  const N8N_WEBHOOK_URL = 'TU_WEBHOOK_URL_AQUI';
+
+  const translations = {
+    es: {
+      title: '¿Cómo fue tu visita?',
+      subtitle: 'Tu opinión nos ayuda a mejorar cada día',
+      starsLabel: 'Tu valoración',
+      starsText: ['', 'Muy mejorable', 'Podría mejorar', 'Bien', 'Muy bien', '¡Excelente!'],
+      nameLbl: 'Tu nombre',
+      namePh: 'Ej: María García',
+      emailLbl: 'Tu email',
+      emailPh: 'hola@ejemplo.com',
+      commentLbl: 'Comentario',
+      commentPh: 'Cuéntanos tu experiencia...',
+      optional: '(opcional)',
+      submit: 'Enviar valoración →',
+      privacy: '🔒 Tus datos son privados y no se comparten',
+      starsErr: 'Selecciona una valoración',
+      emailErr: 'Introduce un email válido',
+      successPosTitle: '¡Gracias por tu valoración!',
+      successPosMsg: 'Nos alegra que hayas disfrutado. ¡Te esperamos pronto!',
+      successNegTitle: 'Gracias por tu honestidad',
+      successNegMsg: 'Lamentamos que la experiencia no fuera perfecta. Te enviamos un detalle especial por email.',
+      sending: 'Enviando...'
+    },
+    ca: {
+      title: 'Com ha anat la teva visita?',
+      subtitle: "La teva opinió ens ajuda a millorar cada dia",
+      starsLabel: 'La teva valoració',
+      starsText: ['', 'Molt millorable', 'Podria millorar', 'Bé', 'Molt bé', 'Excel·lent!'],
+      nameLbl: 'El teu nom',
+      namePh: 'Ex: Maria García',
+      emailLbl: 'El teu email',
+      emailPh: 'hola@exemple.com',
+      commentLbl: 'Comentari',
+      commentPh: "Explica'ns la teva experiència...",
+      optional: '(opcional)',
+      submit: 'Enviar valoració →',
+      privacy: '🔒 Les teves dades són privades i no es comparteixen',
+      starsErr: 'Selecciona una valoració',
+      emailErr: 'Introdueix un email vàlid',
+      successPosTitle: 'Gràcies per la teva valoració!',
+      successPosMsg: "Ens alegra que hagis gaudit. T'esperem aviat!",
+      successNegTitle: 'Gràcies per la teva honestedat',
+      successNegMsg: "Lamentem que l'experiència no fos perfecta. T'enviem un detall especial per email.",
+      sending: 'Enviant...'
+    },
+    en: {
+      title: 'How was your visit?',
+      subtitle: 'Your feedback helps us improve every day',
+      starsLabel: 'Your rating',
+      starsText: ['', 'Very poor', 'Could be better', 'Good', 'Very good', 'Excellent!'],
+      nameLbl: 'Your name',
+      namePh: 'E.g: John Smith',
+      emailLbl: 'Your email',
+      emailPh: 'hello@example.com',
+      commentLbl: 'Comment',
+      commentPh: 'Tell us about your experience...',
+      optional: '(optional)',
+      submit: 'Send review →',
+      privacy: '🔒 Your data is private and never shared',
+      starsErr: 'Please select a rating',
+      emailErr: 'Please enter a valid email',
+      successPosTitle: 'Thank you for your review!',
+      successPosMsg: "We're glad you enjoyed it. See you soon!",
+      successNegTitle: 'Thank you for your honesty',
+      successNegMsg: "We're sorry your experience wasn't perfect. We'll send you a special gift by email.",
+      sending: 'Sending...'
+    },
+    fr: {
+      title: 'Comment s\'est passée votre visite?',
+      subtitle: 'Votre avis nous aide à nous améliorer chaque jour',
+      starsLabel: 'Votre note',
+      starsText: ['', 'Très insuffisant', 'Peut mieux faire', 'Bien', 'Très bien', 'Excellent!'],
+      nameLbl: 'Votre nom',
+      namePh: 'Ex: Marie Dupont',
+      emailLbl: 'Votre email',
+      emailPh: 'bonjour@exemple.fr',
+      commentLbl: 'Commentaire',
+      commentPh: 'Partagez votre expérience...',
+      optional: '(facultatif)',
+      submit: 'Envoyer mon avis →',
+      privacy: '🔒 Vos données sont privées et ne sont pas partagées',
+      starsErr: 'Veuillez sélectionner une note',
+      emailErr: 'Veuillez entrer un email valide',
+      successPosTitle: 'Merci pour votre avis!',
+      successPosMsg: 'Nous sommes ravis que vous ayez apprécié. À bientôt!',
+      successNegTitle: 'Merci pour votre honnêteté',
+      successNegMsg: 'Nous sommes désolés que votre expérience n\'ait pas été parfaite. Nous vous envoyons un cadeau spécial par email.',
+      sending: 'Envoi en cours...'
+    }
+  };
+
+  function setLang(lang) {
+    currentLang = lang;
+    const t = translations[lang];
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === lang.toUpperCase()));
+    document.getElementById('t-title').textContent = t.title;
+    document.getElementById('t-subtitle').textContent = t.subtitle;
+    document.getElementById('t-stars-label').textContent = t.starsLabel;
+    document.getElementById('t-name-label').textContent = t.nameLbl;
+    document.getElementById('name').placeholder = t.namePh;
+    document.getElementById('t-email-label').textContent = t.emailLbl;
+    document.getElementById('email').placeholder = t.emailPh;
+    document.getElementById('t-comment-label').innerHTML = t.commentLbl + ' <span class="optional">' + t.optional + '</span>';
+    document.getElementById('comment').placeholder = t.commentPh;
+    document.getElementById('submit-btn').textContent = t.submit;
+    document.getElementById('t-privacy').textContent = t.privacy;
+    document.getElementById('stars-error').textContent = t.starsErr;
+    document.getElementById('email-error').textContent = t.emailErr;
+    if (selectedRating > 0) document.getElementById('rating-text').textContent = t.starsText[selectedRating];
+  }
+
+  document.querySelectorAll('.star').forEach(star => {
+    star.addEventListener('click', () => { selectedRating = parseInt(star.dataset.value); updateStars(selectedRating); });
+    star.addEventListener('mouseenter', () => updateStars(parseInt(star.dataset.value)));
+  });
+  document.getElementById('stars').addEventListener('mouseleave', () => updateStars(selectedRating));
+
+  function updateStars(val) {
+    document.querySelectorAll('.star').forEach((s,i) => s.classList.toggle('active', i < val));
+    const t = translations[currentLang];
+    document.getElementById('rating-text').textContent = val ? t.starsText[val] : '';
+  }
+
+  async function submitForm() {
+    const t = translations[currentLang];
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const comment = document.getElementById('comment').value.trim();
+    let valid = true;
+
+    if (!selectedRating) { document.getElementById('stars-error').style.display='block'; valid=false; }
+    else { document.getElementById('stars-error').style.display='none'; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('email-error').style.display='block'; valid=false; }
+    else { document.getElementById('email-error').style.display='none'; }
+    if (!valid) return;
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = t.sending;
+
+    try {
+      await fetch(N8N_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name || 'Client', email, rating: selectedRating, comment, lang: currentLang, restaurant: "La Roma - Pizzeria & Brases - Platja d'Aro", timestamp: new Date().toISOString() })
+      });
+    } catch(e) { console.log('Webhook error:', e); }
+
+    document.getElementById('form-section').style.display = 'none';
+    document.getElementById('success-section').style.display = 'block';
+
+    if (selectedRating >= 4) {
+      document.getElementById('success-icon').textContent = '⭐';
+      document.getElementById('success-title').textContent = t.successPosTitle;
+      document.getElementById('success-msg').textContent = t.successPosMsg;
+    } else {
+      document.getElementById('success-icon').textContent = '💌';
+      document.getElementById('success-title').textContent = t.successNegTitle;
+      document.getElementById('success-msg').textContent = t.successNegMsg;
+    }
+  }
+</script>
+</body>
+</html>
